@@ -75,5 +75,6 @@ python3 mobility.py
 - Après la coupure de l'antenne 1, on observe le basculement du téléphone vers l'antenne 2.
 - 
 ### Vidéo de démonstration
+j'ai essayé de faire le max possible pour la calitè du vidéo, mais il reste de weak quality c'est pour cela j'ai ajouté les screenshots dans le rapport et aussi dans cet repository pour mieux voir les étapes.
 
 [voir la vidéo de démonstration](https://drive.google.com/file/d/1J-aRKEyE3cmwjhgn3saxuVfO4EUZDVYe/view?usp=drivesdk)
