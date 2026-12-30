@@ -1,6 +1,6 @@
 # Simulation d'un handover Xn en 5G
 Mini-projet realisé par Ilham Chiba, encadré par M. EL GHAZI (EST Fès), 2026-2027.
-
+!!video de simulation est inséré dans la fin du document 
 ## Outils
 Open5GS 2.8.0, [UERANSIM_XN](https://github.com/amir-ndr/UERANSIM_XN), Ubuntu sur VMware, Wireshark(juste pour montrer les échanges)
 
@@ -73,3 +73,7 @@ python3 mobility.py
   - COMPLETE.
 - Après l'arrêt du ping, on consulte les statistiques des paquets.
 - Après la coupure de l'antenne 1, on observe le basculement du téléphone vers l'antenne 2.
+- 
+### Vidéo de démonstration
+
+[](preuves/simulation-handover.mp4)
