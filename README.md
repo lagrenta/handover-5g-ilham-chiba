@@ -1,45 +1,33 @@
 # Simulation d'un handover Xn en 5G
-
-Mini-projet d'Ilham Chiba, encadré par M. EL GHAZI (EST Fès), 2026-2027.
+Mini-projet realisé par Ilham Chiba, encadré par M. EL GHAZI (EST Fès), 2026-2027.
 
 ## Outils
-Open5GS 2.8.0, [UERANSIM_XN](https://github.com/amir-ndr/UERANSIM_XN), Wireshark, Ubuntu sur VMware.
+Open5GS 2.8.0, [UERANSIM_XN](https://github.com/amir-ndr/UERANSIM_XN), Ubuntu sur VMware, Wireshark(juste pour montrer les échanges)
 
 ## Contenu
-- `mobilite.py` : déplacement simulé et déclenchement du handover
-- `config/` : les deux antennes et le téléphone (clés masquées)
+- `mobilite.py` : déplacement simulé et déclenchement du handover, c'est un script déja prêt pour la simulation , donc ce n'est pas de vrai mesures radio.
+- `config/` : contient les fichiers de configuration des 2 antennes et du telphone avec clés masquées pour la pratique du sécurité
 - `preuves/` : journaux, ping et Wireshark
-
 ## Résultats
 | Handover | Durée totale |
 |---|---|
 | gNodeB-1 vers gNodeB-2 | 16,73 ms |
 | gNodeB-2 vers gNodeB-1 | 7,08 ms |
 
-Ping : 269 paquets envoyés, 268 reçus (1 perdu).
-
-## Captures d'écran
-
-### [gNodeB-1 se connecte à l'AMF](preuves/1_gnb1_connexion.png)
-![gNodeB-1 se connecte à l'AMF](preuves/1_gnb1_connexion.png)
-
-### [Journal du téléphone : deux handovers](preuves/2_journal_telephone.png)
-![Journal du téléphone : deux handovers](preuves/2_journal_telephone.png)
-
-### [Sortie du script de mobilité](preuves/3_script_mobilite.png)
-![Sortie du script de mobilité](preuves/3_script_mobilite.png)
-
-### [Handover aller](preuves/4_handover_aller.png)
-![Handover aller](preuves/4_handover_aller.png)
-
-### [Handover retour](preuves/5_handover_retour.png)
-![Handover retour](preuves/5_handover_retour.png)
-
-### [Statistiques du ping](preuves/6_ping.png)
-![Statistiques du ping](preuves/6_ping.png)
-
-### [Messages Wireshark](preuves/7_wireshark.png)
-![Messages Wireshark](preuves/7_wireshark.png)
-
-## Limites
-Radio simulée, déclenchement par script, Xn simplifié, test sur une seule machine.
+Ping : 269 paquets envoyés, 269 reçus (0 perdu).
+## Étapes de la simulation
+pour faire cette simulation , j'ai suit les étapes suivantes :
+1.lancer l'antenne 1 : ./build/nr-gnb -c config/xn-handover-example/gnb1.yaml
+  résultats obtenus: NG Setup ... successful
+2.lancer le telephone : sudo ip netns exec ue ./build/nr-ue -c config/xn-handover-example/ue1.yaml
+  résultats obtenus: PDU Session ... successful
+3.lancer le 2eme antenne : ./build/nr-gnb -c config/xn-handover-example/gnb2.yaml
+  résultats obtenus: NG Setup ... successful
+4.lancer le ping : sudo ip netns exec ue ping -i 0.2 -I uesimtun0 10.45.0.1
+  résultats obtenus: des réponses continues
+5.lancer le scripte : python3 mobilite.py 
+  résultats obtenus: deux Xn handover triggered
+on voit le journal du telephone : serving cell 1 -> 2, puis 2 -> 1 (basculement)
+aprés en voit les journal des antennes 1 et 2 : -TARGET: COMPLETE-
+aprés on arête le ping pour voir les statistiques des packets 
+et aprés coupure de l'antenne 1 on voit le basculement du telephone vers l'antnne 2
