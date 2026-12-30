@@ -76,4 +76,4 @@ python3 mobility.py
 - 
 ### Vidéo de démonstration
 
-[](preuves/simulation-handover.mp4)
+[voir la vidéo de démonstration](preuves/simulation-handover.mp4)
